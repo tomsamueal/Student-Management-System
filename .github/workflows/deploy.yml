@@ -27,13 +27,13 @@ jobs:
 
       - name: Validate HTML
         run: |
-          grep -qi "<html" index.html
+          grep -qi "<html" Home.html
           echo "HTML validation passed"
 
       - name: Build Application
         run: |
           mkdir -p dist
-          cp index.html style.css script.js dist/
+          cp Home.html dist/
           echo "Build completed successfully"
 
       - name: Upload Build Artifact
