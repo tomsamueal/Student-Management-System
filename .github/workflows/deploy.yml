@@ -23,7 +23,7 @@ jobs:
 
       - name: Verify Project Files
         run: |
-          test -f home.html
+          test -f Home.html
 
       - name: Validate HTML
         run: |
