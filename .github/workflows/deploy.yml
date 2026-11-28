@@ -5,7 +5,6 @@ on:
   push:
     branches:
       - main
-
   workflow_dispatch:
 
 permissions:
@@ -21,19 +20,20 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Verify Project Files
+      - name: Verify Project File
         run: |
-          test -f Home.html
+          test -f home.html
+          echo "Home page found successfully"
 
       - name: Validate HTML
         run: |
-          grep -qi "<html" Home.html
+          grep -qi "<html" home.html
           echo "HTML validation passed"
 
       - name: Build Application
         run: |
           mkdir -p dist
-          cp Home.html dist/
+          cp home.html dist/index.html
           echo "Build completed successfully"
 
       - name: Upload Build Artifact
