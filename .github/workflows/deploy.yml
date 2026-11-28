@@ -1,0 +1,73 @@
+
+name: Student Management Release Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Verify Project Files
+        run: |
+          test -f index.html
+          test -f style.css
+          test -f script.js
+          echo "All project files found"
+
+      - name: Validate HTML
+        run: |
+          grep -qi "<html" index.html
+          echo "HTML validation passed"
+
+      - name: Build Application
+        run: |
+          mkdir -p dist
+          cp index.html style.css script.js dist/
+          echo "Build completed successfully"
+
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: student-management-build
+          path: dist/
+
+  deploy:
+    needs: build-and-test
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Download Build
+        uses: actions/download-artifact@v4
+        with:
+          name: student-management-build
+          path: .
+
+      - name: Upload Pages Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Deploy Website
+        id: deployment
+        uses: actions/deploy-pages@v4
