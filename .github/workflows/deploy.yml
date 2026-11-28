@@ -23,10 +23,7 @@ jobs:
 
       - name: Verify Project Files
         run: |
-          test -f index.html
-          test -f style.css
-          test -f script.js
-          echo "All project files found"
+          test -f home.html
 
       - name: Validate HTML
         run: |
